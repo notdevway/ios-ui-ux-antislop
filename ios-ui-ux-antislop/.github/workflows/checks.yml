@@ -1,0 +1,20 @@
+# Runs the checks that need no browser. They are the same commands documented in the README.
+name: checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: python3 scripts/validate_repo.py
+      - run: python3 scripts/contrast_check.py skills/ios-design-intelligence/themes/*.json
+      - run: node --test tests/algorithms.test.mjs
+      - run: bash tests/install.test.sh
+      - run: python3 scripts/audit_swift.py --md skills/
+      - run: bash tests/negative_controls.sh
+      - run: bash tests/palette_audit.test.sh
+      - run: python3 scripts/palette_audit.py --strict examples/dashboard examples/gallery/ios-after.html examples/gallery/landing-after.html examples/gallery/form-after.html

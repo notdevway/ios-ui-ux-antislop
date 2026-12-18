@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landing (after)</title>
+<style>
+:root{--bg:#faf8f3;--text:#1c1b17;--muted:#58554b;--line:#e6e1d4;--accent:#2f5d50;--surface:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:900px}
+nav{display:flex;align-items:center;gap:28px;padding:20px 64px;font-size:16px}nav b{margin-right:auto;font-size:20px;letter-spacing:-.3px}
+nav a{color:var(--muted);text-decoration:none;min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center}
+.cta{background:var(--accent);color:#fff!important;padding:0 20px;border-radius:10px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;padding:56px 64px 40px;align-items:center}
+h1{font-size:56px;line-height:1.05;letter-spacing:-1.4px;margin:0 0 18px}
+.lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 28px;max-width:30em}
+.row{display:flex;gap:18px;align-items:center}.btn{display:inline-flex;min-height:52px;align-items:center;padding:0 26px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+.link{color:var(--text);font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 40px -24px rgba(28,27,23,.35)}
+.card h4{margin:0 0 12px;font-size:15px;color:var(--muted);font-weight:600}
+.day{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}.day span{color:var(--muted)}
+.tag{display:inline-block;background:#e3ede8;color:#1f4a3f;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600;margin-right:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:24px 64px;border-top:1px solid var(--line);margin-top:8px}
+.steps b{display:block;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}.steps p{margin:0;font-size:17px;line-height:1.45}
+@media(max-width:760px){nav{padding:12px 20px;gap:8px}nav a:not(.cta){display:none}.hero{grid-template-columns:1fr;padding:28px 20px;gap:28px}h1{font-size:38px}.lead{font-size:18px}.row{flex-wrap:wrap}.steps{grid-template-columns:1fr;padding:24px 20px;gap:18px}}
+</style></head><body>
+<nav><b>Fieldnote</b><a href="#">How it works</a><a href="#">Pricing</a><a href="#">Sign in</a><a class="cta" href="#">Start free</a></nav>
+<section class="hero"><div><h1>Plan your week in five minutes.</h1><p class="lead">Drop in your tasks and meetings. Fieldnote lays them out around your energy, so the hard work lands in your best hours.</p><div class="row"><a class="btn" href="#">Start free</a><a class="link" href="#">See a sample week</a></div><div class="note">Free for one person. No card needed.</div></div>
+<div class="card"><h4>This week · sample</h4><div class="day"><span>Mon</span><div><span class="tag">Deep work</span>Draft proposal, 9:00-11:30</div></div><div class="day"><span>Tue</span><div><span class="tag">Meetings</span>Team sync, client call</div></div><div class="day"><span>Wed</span><div><span class="tag">Deep work</span>Review budget, 9:00-11:00</div></div><div class="day"><span>Thu</span><div><span class="tag">Admin</span>Invoices, email, planning</div></div></div></section>
+<section class="steps"><div><b>1. Add</b><p>Paste tasks or connect a calendar.</p></div><div><b>2. Arrange</b><p>Fieldnote proposes a week. Move anything.</p></div><div><b>3. Go</b><p>Get one clear next step each morning.</p></div></section>
+</body></html>

@@ -1,0 +1,36 @@
+{
+  "name": "ios-ui-ux-antislop",
+  "displayName": "iOS ui-ux-antislop",
+  "version": "0.1.0",
+  "description": "Design skills for AI coding agents: native-feeling iOS and Android UI, web interfaces, dashboards, forms, accessibility, honest interaction states and an anti-slop quality gate.",
+  "license": "MIT",
+  "keywords": [
+    "accessibility",
+    "android",
+    "animation",
+    "anti-slop",
+    "bento",
+    "color-palette",
+    "dashboard",
+    "data-visualization",
+    "design",
+    "design-tokens",
+    "forms",
+    "glassmorphism",
+    "ios",
+    "landing-page",
+    "motion",
+    "premium-ui",
+    "style",
+    "swiftui",
+    "ui",
+    "ux",
+    "web"
+  ],
+  "author": {
+    "name": "notdevway",
+    "url": "https://github.com/notdevway"
+  },
+  "homepage": "https://github.com/notdevway/ios-ui-ux-antislop",
+  "repository": "https://github.com/notdevway/ios-ui-ux-antislop"
+}

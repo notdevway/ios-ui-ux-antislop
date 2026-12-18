@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plants (after)</title>
+<style>
+:root{--bg:#f6f3ec;--surface:#fff;--text:#1d1b16;--muted:#5b574c;--line:#e4dfd2;--accent:#2f5d50;--warn:#8a3b12;--warn-bg:#fbeadb}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--text);width:390px;height:844px;overflow:hidden;position:relative}
+header{padding:56px 20px 8px}h1{margin:0;font-size:34px;line-height:1.15;letter-spacing:-.4px}
+header p{margin:4px 0 0;font-size:16px;color:var(--muted)}
+.seg{display:flex;margin:12px 20px 4px;background:#e9e4d6;border-radius:12px;padding:3px}
+.seg button{flex:1;min-height:44px;border:0;background:none;font:600 15px/1 -apple-system,system-ui,sans-serif;color:var(--muted);border-radius:10px}
+.seg .on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+h2{margin:20px 20px 8px;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.group{margin:0 20px;background:var(--surface);border-radius:16px;overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.ic{width:40px;height:40px;border-radius:12px;background:#e3ede8;display:grid;place-items:center;flex:none}
+.t{flex:1}.t b{display:block;font-size:17px}.t span{font-size:14px;color:var(--muted)}
+.pill{font-size:13px;font-weight:600;color:var(--warn);background:var(--warn-bg);padding:6px 10px;border-radius:20px;min-height:32px;display:grid;place-items:center}
+.pill.ok{color:#1f5a3a;background:#dff0e6}
+.tabs{position:absolute;bottom:0;left:0;right:0;height:84px;padding-bottom:28px;background:rgba(255,255,255,.92);border-top:1px solid var(--line);display:flex}
+.tabs a{flex:1;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}.tabs .on{color:var(--accent)}
+svg{display:block}
+</style></head><body>
+<header><h1>Plants</h1><p>2 need water today</p></header>
+<div class="seg" role="tablist"><button class="on">All</button><button>Needs water</button><button>Healthy</button></div>
+<h2>Today</h2>
+<div class="group">
+<div class="item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f5d50" stroke-width="2" stroke-linecap="round"><path d="M12 21V9M12 9C12 5 8 3 4 3c0 4 3 6 8 6zM12 12c0-3 3-5 8-5 0 4-3 6-8 6z"/></svg></div><div class="t"><b>Monstera</b><span>Every 3 days · Living room</span></div><div class="pill">Water today</div></div>
+<div class="item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f5d50" stroke-width="2" stroke-linecap="round"><path d="M12 21V9M12 9C12 5 8 3 4 3c0 4 3 6 8 6zM12 12c0-3 3-5 8-5 0 4-3 6-8 6z"/></svg></div><div class="t"><b>Boston fern</b><span>Every 2 days · Bathroom</span></div><div class="pill">Water today</div></div>
+</div>
+<h2>Later</h2>
+<div class="group">
+<div class="item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f5d50" stroke-width="2" stroke-linecap="round"><path d="M12 21V9M12 9C12 5 8 3 4 3c0 4 3 6 8 6zM12 12c0-3 3-5 8-5 0 4-3 6-8 6z"/></svg></div><div class="t"><b>Jade plant</b><span>Every 10 days · Office</span></div><div class="pill ok">In 6 days</div></div>
+<div class="item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f5d50" stroke-width="2" stroke-linecap="round"><path d="M12 21V9M12 9C12 5 8 3 4 3c0 4 3 6 8 6zM12 12c0-3 3-5 8-5 0 4-3 6-8 6z"/></svg></div><div class="t"><b>Snake plant</b><span>Every 14 days · Hallway</span></div><div class="pill ok">In 9 days</div></div>
+</div>
+<nav class="tabs"><a class="on" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9H4z"/></svg>Plants</a><a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Schedule</a><a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add</a><a href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>Account</a></nav>
+</body></html>

@@ -1,0 +1,24 @@
+{
+  "name": "ios-ui-ux-antislop",
+  "owner": {
+    "name": "notdevway",
+    "url": "https://github.com/notdevway"
+  },
+  "description": "Reusable design skills for AI coding agents.",
+  "plugins": [
+    {
+      "name": "ios-ui-ux-antislop",
+      "source": "./",
+      "description": "Original design skills for AI coding agents: accessibility-audit, android-material-ui, bento-layouts, brief-from-messy-request, color-palette-recipes, cross-platform-mobile-ui, dark-mode-design, dashboard-design, data-visualization, design-system-components, design-tokens, form-ux, glass-and-depth-ui, hero-visuals-and-3d, i18n-and-rtl-ui, icons-and-imagery, ios-design-intelligence, ios-flows, ios-ui-build, ios-ui-review, landing-page-design, micro-interactions, motion-design, navigation-and-ia, navigation-bar-styles, notifications-and-feedback, page-transitions, premium-minimal-ui, recreate-motion-from-reference, scroll-and-entrance-animation, search-and-filter-ux, settings-and-profile-ux, style-directions, svg-and-lottie-animation, typography-system, ui-copywriting, ui-performance, ui-screen-rules, ui-states, ux-heuristic-review, web-ui-build.",
+      "category": "design",
+      "tags": [
+        "ios",
+        "android",
+        "web",
+        "design",
+        "dashboard",
+        "accessibility"
+      ]
+    }
+  ]
+}

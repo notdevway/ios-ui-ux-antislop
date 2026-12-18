@@ -1,0 +1,17 @@
+{
+  "name": "Paper & Ink (warm vintage-modern)",
+  "light": {
+    "background": "#F4EFE6", "surface": "#FBF8F2", "elevated": "#FFFFFF",
+    "border": "#DDD4C4", "borderStrong": "#8A7F6D",
+    "text": "#1E1A16", "textSecondary": "#5A5146",
+    "accent": "#8C2F1B", "onAccent": "#FBF8F2",
+    "success": "#2F6B3A", "warning": "#8A5A00", "error": "#A3261A"
+  },
+  "dark": {
+    "background": "#14110E", "surface": "#1D1914", "elevated": "#27221B",
+    "border": "#3A332A", "borderStrong": "#8C816F",
+    "text": "#F1EADD", "textSecondary": "#B5AA98",
+    "accent": "#E8927A", "onAccent": "#14110E",
+    "success": "#7BC48A", "warning": "#E0B04D", "error": "#F0877A"
+  }
+}

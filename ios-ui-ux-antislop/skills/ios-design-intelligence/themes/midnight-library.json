@@ -1,0 +1,17 @@
+{
+  "name": "Midnight Library (cool ink with brass)",
+  "light": {
+    "background": "#EEF0F2", "surface": "#F8F9FA", "elevated": "#FFFFFF",
+    "border": "#D3D8DD", "borderStrong": "#7A8591",
+    "text": "#12181F", "textSecondary": "#4A5560",
+    "accent": "#7A5A12", "onAccent": "#FFFFFF",
+    "success": "#25663B", "warning": "#8A5A00", "error": "#A3261A"
+  },
+  "dark": {
+    "background": "#0D1218", "surface": "#141B23", "elevated": "#1D2630",
+    "border": "#2B3642", "borderStrong": "#7F8C99",
+    "text": "#E9EDF1", "textSecondary": "#A7B2BD",
+    "accent": "#D9B45F", "onAccent": "#0D1218",
+    "success": "#7BC48A", "warning": "#E0B04D", "error": "#F0877A"
+  }
+}

@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Orchard · Sales overview</title>
+<style>
+/* Tokens: paper-and-ink theme (contrast verified by scripts/contrast_check.py) */
+:root{
+  --bg:#F4EFE6; --surface:#FBF8F2; --elevated:#FFFFFF; --border:#DDD4C4; --border-strong:#8A7F6D;
+  --text:#1E1A16; --muted:#5A5146; --accent:#8C2F1B; --on-accent:#FBF8F2;
+  --success:#2F6B3A; --warning:#8A5A00; --error:#A3261A; --focus:#8C2F1B;
+  --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-num:ui-serif,"Iowan Old Style",Georgia,serif;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+  --r:10px; --nav-full:232px; --nav-rail:64px;
+  --dur-micro:.18s; --dur-standard:.3s; --dur-emphasized:.45s;
+  --ease-out:cubic-bezier(.2,.7,.2,1); --stagger:.05s; --stagger-max:.6s;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14110E; --surface:#1D1914; --elevated:#27221B; --border:#3A332A; --border-strong:#8C816F;
+  --text:#F1EADD; --muted:#B5AA98; --accent:#E8927A; --on-accent:#14110E;
+  --success:#7BC48A; --warning:#E0B04D; --error:#F0877A; --focus:#E8927A;}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.4 var(--font-ui);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.muted{color:var(--muted);font-size:.8125rem;line-height:1.3}
+.skip{position:absolute;left:8px;top:-60px;background:var(--elevated);padding:12px 16px;border-radius:var(--r);z-index:30}
+.skip:focus{top:8px}
+
+/* Shell */
+.page{display:flex;min-height:100dvh}
+.side{position:sticky;top:0;height:100dvh;width:var(--nav-full);flex:none;padding:var(--s-2);border-right:1px solid var(--border);display:flex;flex-direction:column;transition:width var(--dur-emphasized) var(--ease-out);overflow:hidden}
+body[data-nav="rail"] .side{width:var(--nav-rail)}
+.side-head{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding-left:var(--s-2)}
+.logo{font:600 1.125rem/1 var(--font-num);letter-spacing:-.01em;white-space:nowrap}
+.icon-btn{display:grid;place-items:center;min-width:44px;min-height:44px;border:0;border-radius:var(--r);background:none;cursor:pointer;transition:background var(--dur-micro),transform var(--dur-micro)}
+.icon-btn svg{transition:transform var(--dur-emphasized) var(--ease-out)}
+body[data-nav="rail"] #collapse svg{transform:rotate(180deg)}
+.nav-body{position:relative;margin-top:var(--s-2)}
+.nav-h{font-size:.8125rem;line-height:1.3;color:var(--muted);padding:var(--s-3) var(--s-3) var(--s-1);white-space:nowrap;overflow:hidden;transition:opacity var(--dur-standard)}
+body[data-nav="rail"] .nav-h{height:1px;padding:0;margin:var(--s-2) var(--s-3);background:var(--border);color:transparent}
+.nav-link{display:flex;align-items:center;gap:var(--s-3);min-height:44px;padding:0 var(--s-3) 0 14px;border-radius:var(--r);text-decoration:none;white-space:nowrap;position:relative}
+.nav-link svg{flex:none}
+.nav-link .lbl{transition:opacity var(--dur-standard)}
+body[data-nav="rail"] .lbl,body[data-nav="rail"] .logo{opacity:0;position:absolute;width:1px;overflow:hidden}
+.nav-link[aria-current="page"]{font-weight:600}
+@media (hover:hover){.nav-link:hover,.icon-btn:hover{background:var(--surface)}}
+.indicator{position:absolute;left:0;top:0;width:3px;border-radius:2px;background:var(--text);transition:transform var(--dur-standard) var(--ease-out),height var(--dur-standard) var(--ease-out)}
+
+.main{flex:1;min-width:0;padding:var(--s-4) var(--s-4) calc(76px + env(safe-area-inset-bottom));outline:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3);min-height:56px;margin-bottom:var(--s-3)}
+.bar h1{font:600 1.375rem/1.25 var(--font-ui)}
+.bar .spacer{flex:1 1 0}
+.bar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2)}
+@media (min-width:768px){.main{padding:var(--s-5) var(--s-5) var(--s-5)}}
+
+/* Controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-4);border:1px solid var(--border-strong);border-radius:var(--r);background:none;cursor:pointer;white-space:nowrap;transition:background var(--dur-micro),transform var(--dur-micro)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.btn:active,.icon-btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55;cursor:default}
+@media (hover:hover){.btn:not(.primary):hover{background:var(--surface)}.btn.primary:hover{filter:brightness(1.08)}}
+.seg,.tabs{position:relative;display:inline-flex;gap:2px;padding:2px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
+.seg button,.tabs button{position:relative;z-index:1;min-height:44px;min-width:44px;padding:0 var(--s-4);border:0;border-radius:999px;background:none;cursor:pointer;color:var(--muted);transition:color var(--dur-micro)}
+.seg button[aria-checked="true"],.tabs button[aria-selected="true"]{color:var(--text);font-weight:600}
+.seg-ind,.tab-ind{position:absolute;z-index:0;top:2px;bottom:2px;left:0;border-radius:999px;background:var(--elevated);box-shadow:0 0 0 1px var(--border-strong);transition:transform var(--dur-standard) var(--ease-out),width var(--dur-standard) var(--ease-out)}
+.field{display:grid;gap:var(--s-1)}
+.field label,.legend{font-size:.8125rem;line-height:1.3;color:var(--muted)}
+select,.input{min-height:44px;padding:0 var(--s-3);border:1px solid var(--border-strong);border-radius:var(--r);background:var(--surface);font-size:1rem}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:600;margin-bottom:var(--s-3)}
+.groups{display:grid;gap:var(--s-6)}               /* group gap  (largest) */
+.fields{display:grid;gap:var(--s-4)}               /* field gap  (medium)  */
+                                                   /* label gap  (smallest) = .field gap */
+.switch{display:flex;align-items:center;gap:var(--s-3);min-height:44px;cursor:pointer}
+.switch input{width:24px;height:24px;accent-color:var(--text)}
+
+/* Layout pieces: sections and a strip, not a card per component */
+.view[hidden]{display:none}
+.stack{display:grid;gap:var(--s-5)}
+.row-2{display:grid;gap:var(--s-5);grid-template-columns:minmax(0,1fr)}
+@media (min-width:1200px){.row-2{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.section{border-top:1px solid var(--border);padding-top:var(--s-3);min-width:0}
+.section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-2);margin-bottom:var(--s-2)}
+.section-head h2{font:600 1rem/1.3 var(--font-ui)}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--border);border-radius:var(--r);background:var(--surface)}
+@media (min-width:768px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{padding:var(--s-3) var(--s-4);min-width:0;border-left:1px solid var(--border);border-top:1px solid var(--border)}
+.kpi:nth-child(-n+2){border-top:0}.kpi:nth-child(odd){border-left:0}
+@media (min-width:768px){.kpi{border-top:0}.kpi:nth-child(odd){border-left:1px solid var(--border)}.kpi:first-child{border-left:0}}
+.kpi-value{font:600 1.75rem/1.1 var(--font-num);letter-spacing:-.01em;margin-top:2px}
+.kpi-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);margin-top:var(--s-1)}
+.up{color:var(--success)}.down{color:var(--error)}
+.spark{flex:none;width:64px;height:24px;color:var(--muted)}
+
+/* Chart */
+.chart-wrap{position:relative;border-radius:var(--r)}
+.chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-wrap text{font-size:13px;fill:var(--muted)}
+.grid-line{stroke:var(--border);stroke-width:1}
+.line{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.line.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--dur-emphasized) var(--ease-out) forwards}
+.prev{fill:none;stroke:var(--border-strong);stroke-width:1.5;stroke-dasharray:4 4}
+.area{fill:var(--text);opacity:.06}.area.draw{opacity:0;animation:fade var(--dur-standard) var(--ease-out) calc(var(--dur-emphasized) * .6) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:.06}}
+.cross{stroke:var(--border-strong);stroke-width:1}
+.dot{fill:var(--text);stroke:var(--bg);stroke-width:2}
+.tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--elevated);border:1px solid var(--border-strong);border-radius:var(--r);padding:var(--s-2) var(--s-3);font-size:.8125rem;line-height:1.35;white-space:nowrap;box-shadow:0 2px 6px rgb(0 0 0 / .08);transition:opacity var(--dur-micro)}
+.tip[hidden]{display:block;opacity:0}
+.tip strong{font-size:1rem}
+
+/* Ledger of sources */
+.ledger li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s-3);padding:var(--s-2) 0;border-bottom:1px solid var(--border)}
+.ledger li:last-child{border-bottom:0}
+.track{grid-column:1/-1;height:4px;border-radius:2px;background:var(--border);overflow:hidden}
+.fill{display:block;height:100%;background:var(--text);transform-origin:left;transform:scaleX(var(--v,0));transition:transform var(--dur-emphasized) var(--ease-out)}
+
+/* Table */
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:.8125rem;font-weight:500;color:var(--muted);text-align:left;padding:var(--s-1) var(--s-2);line-height:1.3}
+td{padding:var(--s-1) var(--s-2);border-top:1px solid var(--border);vertical-align:middle}
+.num-col{text-align:right}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+tr.grp th{padding-top:var(--s-4);color:var(--text);font-weight:600;font-size:.8125rem;border-bottom:0}
+col.c-id{width:84px}col.c-ch{width:104px}col.c-amt{width:112px}col.c-st{width:112px}col.c-act{width:76px}
+.link-btn{min-height:44px;min-width:44px;padding:0 var(--s-3);border:0;background:none;color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:var(--r)}
+@media (hover:hover){.link-btn:hover{background:var(--surface)}}
+@media (max-width:639px){
+  table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  colgroup{display:none}
+  tr{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-3);padding:var(--s-1) 0;border-top:1px solid var(--border)}
+  tr.grp{border-top:0;padding:0}tr.grp th{display:block;padding:var(--s-3) 0 0}
+  td{border:0;padding:0}
+  td[data-col="customer"]{order:1;flex:1 1 0;min-width:0;font-weight:600}
+  td[data-col="amount"]{order:2}
+  td[data-col="id"]{order:3}td[data-col="channel"]{order:4}td[data-col="status"]{order:5}
+  td[data-col="act"]{order:6;margin-left:auto}
+}
+
+/* Disclosure, skeletons, dialog */
+.collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-standard) var(--ease-out)}
+.collapse[data-open="true"]{grid-template-rows:1fr}
+.collapse>.inner{overflow:hidden;min-height:0}
+.filters{padding:var(--s-3) 0 var(--s-4)}
+.skel{position:relative;overflow:hidden;border-radius:var(--r);background:var(--border)}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .35),transparent);transform:translateX(-100%);animation:shimmer 1.2s linear infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.flash{animation:flash var(--dur-emphasized) var(--ease-out)}
+@keyframes flash{from{background:var(--surface)}to{background:transparent}}
+.reveal{opacity:0;transform:translateY(8px);animation:rise var(--dur-standard) var(--ease-out) forwards;animation-delay:calc(var(--i,0) * min(var(--stagger), var(--stagger-max) / max(var(--n,1) - 1, 1)))}
+@keyframes rise{to{opacity:1;transform:none}}
+.notice{border:1px solid var(--border-strong);border-radius:var(--r);padding:var(--s-4);background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.notice[hidden]{display:none}
+dialog{border:1px solid var(--border-strong);background:var(--elevated);color:var(--text);border-radius:var(--r);padding:var(--s-4);width:min(92vw,420px)}
+dialog::backdrop{background:rgb(0 0 0 / .4)}
+dialog h2{font:600 1.125rem/1.3 var(--font-ui);margin-bottom:var(--s-2)}
+.lines li{display:flex;justify-content:space-between;gap:var(--s-3);padding:var(--s-1) 0;border-top:1px solid var(--border)}
+.dlg-foot{display:flex;justify-content:flex-end;margin-top:var(--s-3)}
+
+/* Phone: bottom navigation replaces the sidebar */
+.bottom{display:none}
+@media (max-width:767px){
+  .bar-actions{flex-wrap:nowrap;width:100%;justify-content:space-between}
+  .seg button{padding:0 var(--s-3)}
+  .btn.primary{padding:0 var(--s-3)}
+  .side{display:none}
+  .bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+  .bottom a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;text-decoration:none;font-size:.8125rem;line-height:1.2;color:var(--muted);position:relative}
+  .bottom a[aria-current="page"]{color:var(--text);font-weight:600}
+  .bottom a[aria-current="page"]::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 2px 2px;background:var(--text)}
+}
+</style>
+</head>
+<body data-nav="full">
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+  <nav class="side" id="side" aria-label="Primary">
+    <div class="side-head">
+      <span class="logo">Orchard</span>
+      <button class="icon-btn" id="collapse" aria-expanded="true" aria-controls="side" aria-label="Collapse sidebar">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>
+      </button>
+    </div>
+    <div class="nav-body" id="navbody">
+      <span class="indicator" id="navind" aria-hidden="true"></span>
+      <p class="nav-h" data-meta>Analyze</p>
+      <ul>
+        <li><a class="nav-link" href="#overview" data-view="overview"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="8" rx="1"/><rect x="11" y="3" width="6" height="5" rx="1"/><rect x="11" y="10" width="6" height="7" rx="1"/><rect x="3" y="13" width="6" height="4" rx="1"/></svg><span class="lbl">Overview</span></a></li>
+        <li><a class="nav-link" href="#orders" data-view="orders"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h8"/></svg><span class="lbl">Orders</span></a></li>
+      </ul>
+      <p class="nav-h" data-meta>Account</p>
+      <ul>
+        <li><a class="nav-link" href="#settings" data-view="settings"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 6h8M16 6h0M4 14h0M8 14h8"/><circle cx="14" cy="6" r="2"/><circle cx="6" cy="14" r="2"/></svg><span class="lbl">Settings</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="main" id="main" tabindex="-1">
+    <header class="bar">
+      <h1 id="title" tabindex="-1">Sales overview</h1>
+      <span class="muted">Sample data</span>
+      <span class="spacer"></span>
+      <div class="bar-actions">
+        <div class="seg" id="range" role="radiogroup" aria-label="Date range">
+          <span class="seg-ind" id="rangeind" aria-hidden="true"></span>
+          <button type="button" role="radio" aria-checked="false" data-range="7d">7 days</button>
+          <button type="button" role="radio" aria-checked="true" data-range="30d">30 days</button>
+          <button type="button" role="radio" aria-checked="false" data-range="90d">90 days</button>
+        </div>
+        <button type="button" class="btn primary" id="export" data-primary>Export CSV</button>
+      </div>
+    </header>
+
+    <div class="notice" id="error" role="alert" hidden>
+      <p><strong>Couldn't load the data.</strong> <span class="muted" id="error-msg"></span></p>
+      <button type="button" class="btn" id="retry">Try again</button>
+    </div>
+
+    <!-- Overview -->
+    <section class="view stack" id="view-overview" aria-label="Overview">
+      <div class="strip reveal-target" id="strip"><div class="skel" style="height:96px;grid-column:1/-1"></div></div>
+      <div class="row-2">
+        <section class="section reveal-target" aria-labelledby="chart-h">
+          <div class="section-head">
+            <h2 id="chart-h">Daily trend</h2>
+            <div class="tabs" id="metric" role="tablist" aria-label="Metric">
+              <span class="tab-ind" id="metricind" aria-hidden="true"></span>
+              <button type="button" role="tab" id="tab-revenue" aria-selected="true" aria-controls="chart" data-metric="revenue">Revenue</button>
+              <button type="button" role="tab" id="tab-orders" aria-selected="false" aria-controls="chart" data-metric="orders" tabindex="-1">Orders</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chart" role="tabpanel" aria-labelledby="tab-revenue"><div class="skel" style="height:240px"></div></div>
+        </section>
+        <section class="section reveal-target" aria-labelledby="src-h">
+          <div class="section-head"><h2 id="src-h">Top sources</h2><span class="muted">Revenue</span></div>
+          <ul class="ledger" id="sources"><li><div class="skel" style="height:40px;grid-column:1/-1"></div></li></ul>
+        </section>
+      </div>
+      <section class="section reveal-target" aria-labelledby="recent-h">
+        <div class="section-head"><h2 id="recent-h">Recent orders</h2><a href="#orders" class="link-btn" style="display:inline-grid;place-items:center">View all orders</a></div>
+        <div id="recent"><div class="skel" style="height:120px"></div></div>
+      </section>
+    </section>
+
+    <!-- Orders -->
+    <section class="view stack" id="view-orders" aria-label="Orders" hidden>
+      <div class="section">
+        <div class="section-head">
+          <h2>All orders</h2>
+          <button type="button" class="btn" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">Filters</button>
+        </div>
+        <div class="collapse" id="filters-panel" data-open="false">
+          <div class="inner" id="filters-inner" inert>
+            <form class="filters groups" id="filters" onsubmit="return false">
+              <fieldset><legend>Where it came from</legend>
+                <div class="fields"><div class="field"><label for="f-channel">Channel</label>
+                  <select id="f-channel"><option value="all">All channels</option><option>Direct</option><option>Search</option><option>Email</option><option>Social</option><option>Referral</option></select></div></div>
+              </fieldset>
+              <fieldset><legend>Where it stands</legend>
+                <div class="fields"><div class="field"><label for="f-status">Status</label>
+                  <select id="f-status"><option value="all">All statuses</option><option>Paid</option><option>Pending</option><option>Refunded</option></select></div>
+                  <div class="field"><label for="f-min">Minimum amount (USD)</label><input class="input" id="f-min" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div></div>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+        <div id="orders-table"><div class="skel" style="height:200px"></div></div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="view" id="view-settings" aria-label="Settings" hidden>
+      <form class="groups" onsubmit="return false" style="max-width:420px">
+        <fieldset><legend>Display</legend>
+          <div class="fields">
+            <div class="field"><label for="s-range">Default date range</label>
+              <select id="s-range"><option value="7d">7 days</option><option value="30d">30 days</option><option value="90d">90 days</option></select></div>
+            <label class="switch"><input type="checkbox" id="s-motion" role="switch"><span>Reduce animations</span></label>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+    <p class="vh" id="live" role="status" aria-live="polite"></p>
+  </main>
+</div>
+
+<nav class="bottom" aria-label="Primary (phone)">
+  <a href="#overview" data-view="overview"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="8" rx="1"/><rect x="11" y="3" width="6" height="5" rx="1"/><rect x="11" y="10" width="6" height="7" rx="1"/><rect x="3" y="13" width="6" height="4" rx="1"/></svg>Overview</a>
+  <a href="#orders" data-view="orders"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h8"/></svg>Orders</a>
+  <a href="#settings" data-view="settings"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 6h8M16 6h0M4 14h0M8 14h8"/><circle cx="14" cy="6" r="2"/><circle cx="6" cy="14" r="2"/></svg>Settings</a>
+</nav>
+
+<dialog id="detail" aria-labelledby="detail-h">
+  <h2 id="detail-h"></h2>
+  <p class="muted" id="detail-sub"></p>
+  <ul class="lines" id="detail-lines"></ul>
+  <div class="dlg-foot"><button type="button" class="btn" id="detail-close">Close</button></div>
+</dialog>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "off";
+const store = { get(k, d) { try { return localStorage.getItem("orchard:" + k) ?? d; } catch { return d; } },
+                set(k, v) { try { localStorage.setItem("orchard:" + k, v); } catch {} } };
+
+const money0 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const money2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const num0 = new Intl.NumberFormat("en-US");
+const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+const fmtVal = (kind, v) => ({ currency: money0, currency2: money2, number: num0, percent: { format: (n) => n.toFixed(2) + "%" } }[kind]).format(v);
+const shortDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const state = { data: null, range: store.get("range", "30d"), metric: "revenue", channel: "all", status: "all", min: 0, view: "overview", firstRender: true, active: null };
+const MOTION_OFF = store.get("motion", "0") === "1";
+if (MOTION_OFF) document.documentElement.dataset.motion = "off";
+
+/* ---------- loading (real fetch, real error state) ---------- */
+async function load() {
+  $("#error").hidden = true;
+  try {
+    const res = await fetch("data.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    state.data = await res.json();
+    renderAll();
+  } catch (e) {
+    $("#error-msg").textContent = "Check your connection and try again. (" + e.message + ")";
+    $("#error").hidden = false;
+  }
+}
+
+/* ---------- motion helpers ---------- */
+const easeOutCubic = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+function countUp(el, to, kind, duration = 450) {
+  if (reduced()) { el.textContent = fmtVal(kind, to); return; }
+  const start = performance.now();
+  const tick = (now) => {
+    const t = (now - start) / duration;
+    el.textContent = fmtVal(kind, t >= 1 ? to : to * easeOutCubic(t));   // ends exactly on the real value
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function moveIndicator(ind, target, axis) {
+  if (!target || !target.offsetParent) return;
+  if (axis === "y") { ind.style.transform = `translateY(${target.offsetTop}px)`; ind.style.height = target.offsetHeight + "px"; }
+  else { ind.style.transform = `translateX(${target.offsetLeft}px)`; ind.style.width = target.offsetWidth + "px"; }
+}
+const syncIndicators = () => {
+  moveIndicator($("#navind"), $(".side .nav-link[aria-current='page']"), "y");
+  moveIndicator($("#rangeind"), $("#range [aria-checked='true']"), "x");
+  moveIndicator($("#metricind"), $("#metric [aria-selected='true']"), "x");
+};
+
+/* ---------- rendering ---------- */
+function kpiHtml(k) {
+  const delta = k.format === "percent" ? k.value - k.previous : (k.value - k.previous) / k.previous * 100;
+  const dir = delta >= 0 ? "up" : "down";
+  const txt = (delta >= 0 ? "▲ " : "▼ ") + Math.abs(delta).toFixed(1) + (k.format === "percent" ? " pt" : "%");
+  const pts = k.spark.map((v, i) => { const mn = Math.min(...k.spark), mx = Math.max(...k.spark); return `${(i / (k.spark.length - 1) * 64).toFixed(1)},${(22 - (v - mn) / ((mx - mn) || 1) * 20).toFixed(1)}`; }).join(" ");
+  return `<div class="kpi"><p class="muted">${esc(k.label)}</p>
+    <p class="kpi-value"><span class="vh">${fmtVal(k.format, k.value)}</span><span class="num" aria-hidden="true" data-to="${k.value}" data-kind="${k.format}">${fmtVal(k.format, k.value)}</span></p>
+    <div class="kpi-foot"><span class="muted ${dir}">${txt}<span class="vh"> versus previous period</span></span>
+    <svg class="spark" viewBox="0 0 64 24" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div>`;
+}
+function renderKpis() {
+  const R = state.data.ranges[state.range];
+  $("#strip").innerHTML = R.kpis.map(kpiHtml).join("");
+  $$("#strip .num").forEach((el) => state.firstRender ? countUp(el, +el.dataset.to, el.dataset.kind) : null);
+  if (!state.firstRender) $$("#strip .kpi").forEach((el) => { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); });
+}
+function niceStep(raw) { const e = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e; }
+function renderChart(animate) {
+  const R = state.data.ranges[state.range], cur = R.series[state.metric].current, prev = R.series[state.metric].previous, dates = R.dates;
+  const wrap = $("#chart"), W = Math.max(280, wrap.clientWidth || 600), H = W < 520 ? 200 : 250;
+  const ml = 44, mr = 12, mt = 10, mb = 26, pw = W - ml - mr, ph = H - mt - mb;
+  const step = niceStep(Math.max(...cur, ...prev) / 4), max = step * 4;
+  const x = (i) => ml + i * pw / (cur.length - 1), y = (v) => mt + ph * (1 - v / max);
+  const path = (arr) => arr.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  const fmtY = (v) => state.metric === "revenue" ? "$" + compact.format(v) : compact.format(v);
+  const grid = [0, 1, 2, 3, 4].map((k) => `<line class="grid-line" x1="${ml}" x2="${W - mr}" y1="${y(step * k)}" y2="${y(step * k)}"/><text x="${ml - 8}" y="${y(step * k) + 4}" text-anchor="end">${fmtY(step * k)}</text>`).join("");
+  const xl = [0, Math.floor((cur.length - 1) / 2), cur.length - 1].map((i, n) => `<text x="${x(i)}" y="${H - 6}" text-anchor="${n === 0 ? "start" : n === 2 ? "end" : "middle"}">${shortDate(dates[i])}</text>`).join("");
+  const last = cur.length - 1, label = state.metric === "revenue" ? money0.format(cur[last]) : num0.format(cur[last]);
+  const total = cur.reduce((a, b) => a + b, 0), ptotal = prev.reduce((a, b) => a + b, 0), pct = ((total - ptotal) / ptotal * 100).toFixed(1);
+  const name = state.metric === "revenue" ? "Revenue" : "Orders";
+  const summary = `${name}: ${state.metric === "revenue" ? money0.format(total) : num0.format(total)} over ${cur.length} days, ${pct >= 0 ? "up" : "down"} ${Math.abs(pct)}% versus the previous period. Use the left and right arrow keys to inspect each day.`;
+  const rows = cur.map((v, i) => `<tr><td>${shortDate(dates[i])}</td><td>${v}</td><td>${prev[i]}</td></tr>`).join("");
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${esc(summary)}" tabindex="0">
+      ${grid}${xl}
+      <path class="prev" d="${path(prev)}"/>
+      <path class="area ${animate ? "draw" : ""}" d="${path(cur)}L${x(last)},${y(0)}L${x(0)},${y(0)}Z"/>
+      <path class="line ${animate ? "draw" : ""}" pathLength="1" d="${path(cur)}"/>
+      <text x="${x(last)}" y="${y(cur[last]) - 10}" text-anchor="end" style="fill:var(--text);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round">${label}</text>
+      <g id="hair" hidden><line class="cross" y1="${mt}" y2="${mt + ph}"/><circle class="dot" r="4"/></g>
+    </svg>
+    <div class="tip" id="tip" hidden></div>
+    <table class="vh"><caption>${name} by day</caption><thead><tr><th>Date</th><th>Current</th><th>Previous</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const svg = $("svg", wrap), tip = $("#tip", wrap), hair = $("#hair", wrap);
+  const show = (i) => {
+    i = Math.max(0, Math.min(cur.length - 1, i)); state.active = i;
+    const cx = x(i), cy = y(cur[i]);
+    hair.removeAttribute("hidden"); $("line", hair).setAttribute("x1", cx); $("line", hair).setAttribute("x2", cx);
+    $("circle", hair).setAttribute("cx", cx); $("circle", hair).setAttribute("cy", cy);
+    const fv = (v) => state.metric === "revenue" ? money0.format(v) : num0.format(v);
+    tip.innerHTML = `<strong>${fv(cur[i])}</strong><br>${shortDate(dates[i])} · prev. ${fv(prev[i])}`;
+    tip.hidden = false;
+    const tw = tip.offsetWidth; tip.style.transform = `translate(${Math.min(Math.max(cx - tw / 2, 0), W - tw)}px, ${Math.max(cy - 56, 0)}px)`;
+  };
+  const hide = () => { hair.setAttribute("hidden", ""); tip.hidden = true; state.active = null; };
+  const idxAt = (e) => { const r = svg.getBoundingClientRect(); return Math.round(((e.clientX - r.left) - ml) / pw * (cur.length - 1)); };
+  let raf = 0;
+  svg.addEventListener("pointermove", (e) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => show(idxAt(e))); });
+  svg.addEventListener("pointerdown", (e) => show(idxAt(e)));
+  svg.addEventListener("pointerleave", () => { if (document.activeElement !== svg) hide(); });
+  svg.addEventListener("keydown", (e) => {
+    const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (k) { e.preventDefault(); show((state.active ?? last) + k); $("#live").textContent = tip.textContent; }
+    else if (e.key === "Home") { e.preventDefault(); show(0); } else if (e.key === "End") { e.preventDefault(); show(last); }
+    else if (e.key === "Escape") hide();
+  });
+  svg.addEventListener("blur", hide);
+  wrap.setAttribute("aria-labelledby", "tab-" + state.metric);
+}
+function renderSources() {
+  const S = state.data.ranges[state.range].sources, mx = Math.max(...S.map((s) => s.value));
+  $("#sources").innerHTML = S.map((s) => `<li><span class="trunc">${esc(s.name)}</span><span>${money0.format(s.value)}</span><span class="track" role="presentation"><span class="fill" style="--v:${state.firstRender && !reduced() ? 0 : (s.value / mx).toFixed(3)}" data-v="${(s.value / mx).toFixed(3)}"></span></span></li>`).join("");
+  requestAnimationFrame(() => $$("#sources .fill").forEach((f) => f.style.setProperty("--v", f.dataset.v)));
+}
+const statusGlyph = { Paid: "●", Pending: "○", Refunded: "↺" };
+const statusClass = { Paid: "up", Pending: "", Refunded: "down" };
+function dayLabel(iso, today) { const d = (new Date(today + "T12:00:00") - new Date(iso + "T12:00:00")) / 864e5; return d < 1 ? "Today" : d < 2 ? "Yesterday" : "Earlier"; }
+function orderRow(o) {
+  return `<tr><td data-col="id" class="muted-id">${esc(o.id)}</td><td data-col="customer" class="trunc" title="${esc(o.customer)}">${esc(o.customer)}</td><td data-col="channel">${esc(o.channel)}</td>
+    <td data-col="amount" class="num-col">${money2.format(o.amountCents / 100)}</td>
+    <td data-col="status"><span class="${statusClass[o.status]}" aria-hidden="true">${statusGlyph[o.status]}</span> ${esc(o.status)}</td>
+    <td data-col="act"><button type="button" class="link-btn" data-order="${esc(o.id)}" aria-label="View order ${esc(o.id)} for ${esc(o.customer)}">View</button></td></tr>`;
+}
+const tableHead = `<colgroup><col class="c-id"><col><col class="c-ch"><col class="c-amt"><col class="c-st"><col class="c-act"></colgroup>
+  <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Channel</th><th scope="col" class="num-col">Amount</th><th scope="col">Status</th><th scope="col"><span class="vh">Actions</span></th></tr></thead>`;
+function filteredOrders() { return state.data.orders.filter((o) => (state.channel === "all" || o.channel === state.channel) && (state.status === "all" || o.status === state.status) && o.amountCents >= state.min * 100); }
+function renderOrders() {
+  const rows = filteredOrders(), today = state.data.orders[0].date, groups = {};
+  rows.forEach((o) => (groups[dayLabel(o.date, today)] ||= []).push(o));
+  $("#orders-table").innerHTML = rows.length
+    ? `<table>${tableHead}${["Today", "Yesterday", "Earlier"].filter((g) => groups[g]).map((g) => `<tbody><tr class="grp"><th scope="rowgroup" colspan="6">${g}</th></tr>${groups[g].map(orderRow).join("")}</tbody>`).join("")}</table>`
+    : `<p style="padding:16px 0">No orders match these filters. <button type="button" class="link-btn" id="clear-filters">Clear filters</button></p>`;
+}
+function renderRecent() {
+  $("#recent").innerHTML = `<table>${tableHead}<tbody>${state.data.orders.slice(0, 5).map(orderRow).join("")}</tbody></table>`;
+}
+function renderAll() {
+  renderKpis(); renderChart(state.firstRender); renderSources(); renderRecent(); renderOrders();
+  if (state.firstRender && !reduced()) {
+    const items = $$(".reveal-target"); items.forEach((el, i) => { el.style.setProperty("--i", i); el.style.setProperty("--n", items.length); el.classList.add("reveal"); });
+  }
+  state.firstRender = false; syncIndicators();
+}
+
+/* ---------- routing, nav, controls ---------- */
+const titles = { overview: "Sales overview", orders: "Orders", settings: "Settings" };
+function route() {
+  const v = (location.hash || "#overview").slice(1); state.view = titles[v] ? v : "overview";
+  $$(".view").forEach((s) => (s.hidden = s.id !== "view-" + state.view));
+  $$("[data-view]").forEach((a) => { if (a.dataset.view === state.view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  $("#title").textContent = titles[state.view]; document.title = "Orchard · " + titles[state.view];
+  $("#range").hidden = state.view !== "overview"; $("#export").hidden = state.view === "settings";
+  syncIndicators(); if (state.data && state.view === "overview") renderChart(false);
+}
+addEventListener("hashchange", () => { route(); $("#title").focus({ preventScroll: true }); });
+
+$("#collapse").addEventListener("click", () => {
+  const rail = document.body.dataset.nav !== "rail";
+  document.body.dataset.nav = rail ? "rail" : "full";
+  $("#collapse").setAttribute("aria-expanded", String(!rail)); $("#collapse").setAttribute("aria-label", rail ? "Expand sidebar" : "Collapse sidebar");
+  requestAnimationFrame(syncIndicators);
+});
+$("#side").addEventListener("transitionend", (e) => { if (e.propertyName === "width") { syncIndicators(); if (state.data && state.view === "overview") renderChart(false); } });
+
+$("#range").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-range]"); if (!b) return;
+  state.range = b.dataset.range; $$("#range button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+  renderKpis(); renderChart(false); renderSources(); syncIndicators(); $("#live").textContent = "Showing the last " + b.textContent;
+});
+$("#metric").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-metric]"); if (!b) return; selectMetric(b);
+});
+$("#metric").addEventListener("keydown", (e) => {
+  const tabs = $$("#metric [role=tab]"), i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const j = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+  if (j !== undefined) { e.preventDefault(); tabs[j].focus(); selectMetric(tabs[j]); }
+});
+function selectMetric(b) {
+  state.metric = b.dataset.metric;
+  $$("#metric [role=tab]").forEach((t) => { t.setAttribute("aria-selected", String(t === b)); t.tabIndex = t === b ? 0 : -1; });
+  renderChart(false); syncIndicators();
+}
+
+$("#filters-toggle").addEventListener("click", () => {
+  const open = $("#filters-panel").dataset.open !== "true";
+  $("#filters-panel").dataset.open = String(open); $("#filters-toggle").setAttribute("aria-expanded", String(open));
+  $("#filters-inner").toggleAttribute("inert", !open);
+});
+$("#f-channel").addEventListener("change", (e) => { state.channel = e.target.value; renderOrders(); });
+$("#f-status").addEventListener("change", (e) => { state.status = e.target.value; renderOrders(); });
+$("#f-min").addEventListener("input", (e) => { state.min = Math.max(0, Number(e.target.value) || 0); renderOrders(); });
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#clear-filters")) { state.channel = state.status = "all"; state.min = 0; $("#f-channel").value = $("#f-status").value = "all"; $("#f-min").value = ""; renderOrders(); }
+  const v = e.target.closest("[data-order]");
+  if (v) {
+    const o = state.data.orders.find((x) => x.id === v.dataset.order);
+    $("#detail-h").textContent = `Order ${o.id}`; $("#detail-sub").textContent = `${o.customer} · ${o.channel} · ${o.status} · ${shortDate(o.date)}`;
+    $("#detail-lines").innerHTML = o.lines.map((l) => `<li><span class="trunc">${l.qty} × ${esc(l.name)}</span><span>${money2.format(l.qty * l.unitCents / 100)}</span></li>`).join("")
+      + `<li><strong>Total</strong><strong>${money2.format(o.amountCents / 100)}</strong></li>`;
+    $("#detail").showModal();
+  }
+});
+$("#detail-close").addEventListener("click", () => $("#detail").close());
+
+$("#export").addEventListener("click", () => {
+  const rows = state.view === "orders" ? filteredOrders() : state.data.orders;
+  const cell = (v) => { let s = String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = [["Order", "Date", "Customer", "Channel", "Amount (USD)", "Status"].join(",")]
+    .concat(rows.map((o) => [o.id, o.date, o.customer, o.channel, (o.amountCents / 100).toFixed(2), o.status].map(cell).join(","))).join("\n");
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "orders.csv" });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $("#live").textContent = `Exported ${rows.length} orders to orders.csv`;
+});
+$("#retry").addEventListener("click", load);
+
+$("#s-range").value = state.range;
+$("#s-range").addEventListener("change", (e) => {
+  store.set("range", e.target.value); state.range = e.target.value;
+  $$("#range button").forEach((x) => x.setAttribute("aria-checked", String(x.dataset.range === state.range)));
+  if (state.data) { renderKpis(); renderChart(false); renderSources(); } syncIndicators();
+});
+$("#s-motion").checked = MOTION_OFF;
+$("#s-motion").addEventListener("change", (e) => { store.set("motion", e.target.checked ? "1" : "0"); document.documentElement.dataset.motion = e.target.checked ? "off" : ""; });
+
+$$("#range button").forEach((x) => x.setAttribute("aria-checked", String(x.dataset.range === state.range)));
+if (!matchMedia("(min-width:1200px)").matches) document.body.dataset.nav = "rail", $("#collapse").setAttribute("aria-expanded", "false"), $("#collapse").setAttribute("aria-label", "Expand sidebar");
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { syncIndicators(); if (state.data && state.view === "overview") renderChart(false); }, 120); });
+route(); load();
+</script>
+</body>
+</html>
